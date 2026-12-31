@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КУХНЯ 2026/2027</title>
+  <style>
+    :root {
+      --bg-dark: #0b0807;
+      --glass: rgba(18, 14, 12, 0.8);
+      --glass-border: rgba(255, 186, 120, 0.28);
+      --text: #f5efe8;
+      --muted: #d1c1b2;
+      --accent: #ff9d3b;
+      --accent-2: #ff6a1a;
+      --ok: #38c172;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg-dark);
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 32px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 157, 59, 0.16), rgba(10, 8, 7, 0.92)),
+        url("./nahima-aparicio-7mJtN0xtCYo-unsplash.jpg") center / cover no-repeat fixed;
+    }
+
+    .hero::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(10, 8, 7, 0.35) 0%, rgba(10, 8, 7, 0.86) 82%),
+        linear-gradient(180deg, rgba(10, 8, 7, 0.55), rgba(10, 8, 7, 0.9));
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 980px;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    .hero-card {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 5.5vw, 48px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffbe73 58%, #ff7b29 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.72));
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 186, 120, 0.22);
+      border-radius: 999px;
+      height: 24px;
+      padding: 3px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .progress-wrap.small {
+      height: 7px;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      margin-bottom: 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--ok));
+      box-shadow: 0 0 18px rgba(255, 157, 59, 0.45);
+      transition: width 0.3s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .add-card {
+      margin-bottom: 18px;
+      padding: 16px 20px;
+    }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1.1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .add-form input,
+    .add-form select,
+    .edit-form input,
+    .edit-form select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 186, 120, 0.25);
+      background: rgba(12, 9, 8, 0.85);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .btn-add {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #140c06;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-add:hover { transform: translateY(-1px); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 2px 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stage-pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 186, 120, 0.3);
+      background: rgba(18, 14, 12, 0.82);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .stage-pill:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 198, 138, 0.65);
+    }
+
+    .stage-pill.active {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #140c06;
+      border-color: transparent;
+    }
+
+    .reset-btn {
+      background: rgba(255, 157, 59, 0.14);
+      border: 1px solid rgba(255, 186, 120, 0.32);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .topic-tile {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: rgba(18, 14, 12, 0.78);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 186, 120, 0.55);
+    }
+
+    .topic-tile.active {
+      background: linear-gradient(145deg, rgba(255, 106, 26, 0.28), rgba(255, 157, 59, 0.14));
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(255, 123, 41, 0.18);
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topic-icon { font-size: 17px; }
+
+    .topic-name {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #fff6eb;
+    }
+
+    .group { margin-bottom: 22px; }
+    .group:last-child { margin-bottom: 0; }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .group-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .group-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 8px;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .task input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .task-text { word-break: break-word; }
+    .task.done .task-text { text-decoration: line-through; color: var(--muted); }
+
+    .task-tag {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .task-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover { border-color: rgba(255, 186, 120, 0.5); }
+    .icon-btn.delete:hover { border-color: rgba(239, 68, 68, 0.7); color: #fca5a5; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(6, 4, 3, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(165deg, rgba(28, 21, 17, 0.96), rgba(14, 11, 9, 0.97));
+      border: 1px solid rgba(255, 186, 120, 0.36);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 157, 59, 0.14);
+      border: 1px solid rgba(255, 186, 120, 0.25);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .modal-badge.uncheck {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+    }
+
+    .modal-badge.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
+    }
+
+    .modal-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff7ed;
+    }
+
+    .modal-task {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .modal-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .edit-form { display: grid; gap: 10px; margin-bottom: 16px; }
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-actions { display: flex; gap: 10px; }
+
+    .btn-cancel, .btn-confirm {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-cancel {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+
+    .btn-confirm {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent), var(--ok));
+      color: #130c06;
+    }
+
+    .btn-confirm.uncheck {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #181005;
+    }
+
+    .btn-confirm.danger {
+      background: linear-gradient(135deg, #dc2626, var(--danger));
+      color: #fff;
+    }
+
+    @media (max-width: 860px) {
+      .add-form { grid-template-columns: 1fr 1fr; }
+      .add-form input { grid-column: 1 / -1; }
+      .btn-add { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+      .edit-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hero { background-attachment: scroll; }
+      .brand-title { letter-spacing: 0.08em; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="app">
+      <section class="card hero-card">
+        <h1 class="brand-title">КУХНЯ 2026/2027</h1>
+        <p class="subtitle">Общий прогресс подготовки — синхронизируется автоматически</p>
+
+        <div class="progress-wrap" aria-label="Общий прогресс готовности">
+          <div class="progress-bar" id="totalBar"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="totalText">Выполнено: 0 из 0</span>
+          <span id="totalPct">0%</span>
+        </div>
+      </section>
+
+      <section class="card add-card">
+        <form class="add-form" id="addTaskForm">
+          <input type="text" id="taskInput" placeholder="Новое задание..." required />
+          <select id="categorySelect" title="Тема / Категория"></select>
+          <select id="stageSelect" title="Этап (необязательно)"></select>
+          <button class="btn-add" type="submit">+ Добавить</button>
+        </form>
+      </section>
+
+      <div class="section-head">
+        <h2 class="section-title" id="topicsHeader">По темам</h2>
+        <button class="reset-btn" id="resetFilterBtn" type="button" style="display:none;">Показать все</button>
+      </div>
+
+      <div class="stage-bar" id="stageBar" aria-label="Фильтр по этапам"></div>
+
+      <div class="topic-grid" id="topicGrid"></div>
+
+      <section class="card" id="listCard"></section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-badge" id="modalBadge">✓ Подтверждение</div>
+      <h2 class="modal-title" id="modalTitle">Точно отмечаем как готовое?</h2>
+      <div class="modal-task" id="modalTask"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelConfirmBtn" type="button">Нет, случайно</button>
+        <button class="btn-confirm" id="acceptConfirmBtn" type="button">Да, готово</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-badge">✎ Редактирование</div>
+      <h2 class="modal-title" id="editModalTitle">Изменить задание</h2>
+      <form class="edit-form" id="editTaskForm">
+        <input type="text" id="editTextInput" required />
+        <div class="edit-grid">
+          <select id="editCategorySelect"></select>
+          <select id="editStageSelect"></select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="cancelEditBtn" type="button">Отмена</button>
+          <button class="btn-confirm" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SYNC_CONFIG = {
+      supabaseUrl: "https://ilitbbckbxnwhiartdjn.supabase.co",
+      supabaseAnonKey: "sb_publishable_mdX35PUUdRasfu0eTT3Uhg_0fV92QwI",
+      table: "kitchen_tasks"
+    };
+
+    const STORAGE_KEY = "kitchen_2026_2027_shared_v1";
+
+    const TOPIC_META = {
+      "Место и формат": "📍",
+      "Расходники": "🥢",
+      "Снеки": "🥨",
+      "Закуски": "🍢",
+      "Цезарь": "🥬",
+      "Оливье": "🥣",
+      "Горячие напитки": "☕",
+      "Холодные напитки": "🧊",
+      "Сладкое": "🍰",
+      "Фрукты": "🍇",
+      "Бургеры": "🍔",
+      "Картошка": "🍟"
+    };
+
+    const CATEGORY_ORDER = [
+      "Место и формат", "Расходники", "Снеки", "Закуски", "Цезарь", "Оливье",
+      "Горячие напитки", "Холодные напитки", "Сладкое", "Фрукты", "Бургеры", "Картошка"
+    ];
+
+    const STAGE_ORDER = ["Без этапа", "1 этап", "2 этап", "3 этап"];
+
+    function normalizeStage(raw) {
+      if (!raw) return "Без этапа";
+      const s = String(raw).trim().toLowerCase();
+      if (!s || s === "без этапа" || s === "none" || s === "общая") return "Без этапа";
+      if (s.includes("3") || s.includes("подача")) return "3 этап";
+      if (s.includes("2") || s.includes("подготов")) return "2 этап";
+      if (s.includes("1") || s.includes("закуп")) return "1 этап";
+      return "Без этапа";
+    }
+
+    const hasRemoteDb = Boolean(SYNC_CONFIG.supabaseUrl && SYNC_CONFIG.supabaseAnonKey);
+
+    let activeStage = "ALL";
+    let activeCategory = "ALL";
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [];
+    let pendingAction = null;
+    let editingTaskId = null;
+    let pendingSyncOps = 0;
+    let hasLoadedRemoteOnce = false;
+
+    const confirmModal = document.getElementById("confirmModal");
+    const modalBadge = document.getElementById("modalBadge");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalTask = document.getElementById("modalTask");
+    const modalMeta = document.getElementById("modalMeta");
+    const cancelConfirmBtn = document.getElementById("cancelConfirmBtn");
+    const acceptConfirmBtn = document.getElementById("acceptConfirmBtn");
+
+    const editModal = document.getElementById("editModal");
+    const editTaskForm = document.getElementById("editTaskForm");
+    const editTextInput = document.getElementById("editTextInput");
+    const editCategorySelect = document.getElementById("editCategorySelect");
+    const editStageSelect = document.getElementById("editStageSelect");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+
+    function fillSelect(el, list) {
+      el.innerHTML = list.map(v => `<option value="${v}">${v}</option>`).join("");
+    }
+    fillSelect(document.getElementById("categorySelect"), CATEGORY_ORDER);
+    fillSelect(document.getElementById("stageSelect"), STAGE_ORDER);
+    fillSelect(editCategorySelect, CATEGORY_ORDER);
+    fillSelect(editStageSelect, STAGE_ORDER);
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    async function dbRequest(path, options = {}) {
+      const res = await fetch(`${SYNC_CONFIG.supabaseUrl}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          apikey: SYNC_CONFIG.supabaseAnonKey,
+          Authorization: `Bearer ${SYNC_CONFIG.supabaseAnonKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=representation",
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`DB error ${res.status}: ${errText}`);
+      }
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    async function runDbWrite(fn) {
+      if (!hasRemoteDb) return;
+      pendingSyncOps += 1;
+      try {
+        await fn();
+      } catch (err) {
+        console.error(err);
+        throw err;
+      } finally {
+        pendingSyncOps = Math.max(0, pendingSyncOps - 1);
+      }
+    }
+
+    async function syncFromDb() {
+      if (!hasRemoteDb || pendingSyncOps > 0) return;
+      try {
+        const rows = await dbRequest(`${SYNC_CONFIG.table}?select=*&order=created_at.asc`);
+        if (pendingSyncOps > 0) return;
+        if (Array.isArray(rows)) {
+          if (rows.length > 0 || hasLoadedRemoteOnce) {
+            const nextTasks = rows.map(r => ({
+              id: r.id,
+              text: r.text,
+              category: r.category,
+              stage: r.stage || "Без этапа",
+              date: r.date || "",
+              done: Boolean(r.done)
+            }));
+            const changed = JSON.stringify(nextTasks) !== JSON.stringify(tasks);
+            tasks = nextTasks;
+            saveLocal();
+            if (changed || !hasLoadedRemoteOnce) render();
+          }
+          hasLoadedRemoteOnce = true;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function upsertTaskDb(task) {
+      await runDbWrite(() =>
+        dbRequest(`${SYNC_CONFIG.table}?on_conflict=id`, {
+          method: "POST",
+          headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+          body: JSON.stringify({
+            id: task.id,
+            text: task.text,
+            category: task.category,
+            stage: task.stage || "Без этапа",
+            date: task.date || "",
+            done: Boolean(task.done)
+          })
+        })
+      );
+    }
+
+    async function patchTaskDoneDb(taskId, done) {
+      await runDbWrite(() =>
+        dbRequest(`${SYNC_CONFIG.table}?id=eq.${encodeURIComponent(taskId)}`, {
+          method: "PATCH",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({ done: Boolean(done) })
+        })
+      );
+    }
+
+    async function deleteTaskDb(taskId) {
+      await runDbWrite(() =>
+        dbRequest(`${SYNC_CONFIG.table}?id=eq.${encodeURIComponent(taskId)}`, {
+          method: "DELETE",
+          headers: { Prefer: "return=minimal" }
+        })
+      );
+    }
+
+    function openToggleModal(task, nextDoneValue) {
+      pendingAction = { type: "toggle", id: task.id, nextDoneValue };
+      const icon = TOPIC_META[task.category] || "🍽️";
+
+      if (nextDoneValue) {
+        modalBadge.textContent = `${icon} ${task.category} · Подтверждение`;
+        modalBadge.className = "modal-badge";
+        modalTitle.textContent = "Точно отмечаем как готовое?";
+        acceptConfirmBtn.textContent = "Да, готово";
+        acceptConfirmBtn.className = "btn-confirm";
+      } else {
+        modalBadge.textContent = `${icon} ${task.category} · Снятие отметки`;
+        modalBadge.className = "modal-badge uncheck";
+        modalTitle.textContent = "Точно снимаем отметку?";
+        acceptConfirmBtn.textContent = "Да, снять";
+        acceptConfirmBtn.className = "btn-confirm uncheck";
+      }
+
+      modalTask.textContent = task.text;
+      const st = normalizeStage(task.stage);
+      modalMeta.textContent = st === "Без этапа" ? "" : st;
+      modalMeta.style.display = st === "Без этапа" ? "none" : "block";
+      confirmModal.classList.add("open");
+    }
+
+    function openDeleteModal(task) {
+      pendingAction = { type: "delete", id: task.id };
+      const icon = TOPIC_META[task.category] || "🍽️";
+      modalBadge.textContent = `${icon} ${task.category} · Удаление`;
+      modalBadge.className = "modal-badge danger";
+      modalTitle.textContent = "Удалить это задание?";
+      modalTask.textContent = task.text;
+      const st = normalizeStage(task.stage);
+      modalMeta.textContent = st === "Без этапа" ? "" : st;
+      modalMeta.style.display = st === "Без этапа" ? "none" : "block";
+      acceptConfirmBtn.textContent = "Да, удалить";
+      acceptConfirmBtn.className = "btn-confirm danger";
+      confirmModal.classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      pendingAction = null;
+      confirmModal.classList.remove("open");
+    }
+
+    function openEditModal(task) {
+      editingTaskId = task.id;
+      editTextInput.value = task.text;
+      editCategorySelect.value = CATEGORY_ORDER.includes(task.category) ? task.category : CATEGORY_ORDER[0];
+      editStageSelect.value = normalizeStage(task.stage);
+      editModal.classList.add("open");
+      editTextInput.focus();
+    }
+
+    function closeEditModal() {
+      editingTaskId = null;
+      editModal.classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function render() {
+      const doneCount = tasks.filter(t => t.done).length;
+      const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+      document.getElementById("totalBar").style.width = pct + "%";
+      document.getElementById("totalText").textContent = `Выполнено: ${doneCount} из ${tasks.length}`;
+      document.getElementById("totalPct").textContent = pct + "%";
+
+      const hasFilter = activeStage !== "ALL" || activeCategory !== "ALL";
+      resetFilterBtn.style.display = hasFilter ? "inline-block" : "none";
+      const headerParts = ["По темам"];
+      if (activeStage !== "ALL") headerParts.push(activeStage);
+      document.getElementById("topicsHeader").textContent = headerParts.join(" · ");
+
+      const stageBar = document.getElementById("stageBar");
+      const stagePills = [
+        { key: "ALL", label: `Все (${tasks.length})` },
+        ...STAGE_ORDER.map(st => {
+          const cnt = tasks.filter(t => normalizeStage(t.stage) === st).length;
+          return { key: st, label: `${st} (${cnt})` };
+        })
+      ];
+      stageBar.innerHTML = stagePills.map(p => `
+        <button class="stage-pill ${activeStage === p.key ? "active" : ""}" data-stage="${escapeHtml(p.key)}" type="button">
+          ${escapeHtml(p.label)}
+        </button>
+      `).join("");
+
+      stageBar.querySelectorAll(".stage-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStage = btn.dataset.stage;
+          render();
+        });
+      });
+
+      const scopedTasks = activeStage === "ALL"
+        ? tasks
+        : tasks.filter(t => normalizeStage(t.stage) === activeStage);
+
+      const topicGrid = document.getElementById("topicGrid");
+      topicGrid.innerHTML = CATEGORY_ORDER.map(cat => {
+        const items = scopedTasks.filter(t => t.category === cat);
+        const cDone = items.filter(t => t.done).length;
+        const cPct = items.length ? Math.round((cDone / items.length) * 100) : 0;
+        const icon = TOPIC_META[cat] || "🍽️";
+        const isActive = activeCategory === cat;
+        return `
+          <button class="topic-tile ${isActive ? "active" : ""}" data-cat="${escapeHtml(cat)}" type="button">
+            <div class="topic-top"><span class="topic-icon">${icon}</span><span>${cDone}/${items.length}</span></div>
+            <div class="topic-name">${escapeHtml(cat)}</div>
+            <div class="progress-wrap small"><div class="progress-bar" style="width:${cPct}%"></div></div>
+          </button>
+        `;
+      }).join("");
+
+      topicGrid.querySelectorAll(".topic-tile").forEach(tile => {
+        tile.addEventListener("click", () => {
+          const clicked = tile.dataset.cat;
+          activeCategory = activeCategory === clicked ? "ALL" : clicked;
+          render();
+        });
+      });
+
+      const visibleCategories = activeCategory === "ALL"
+        ? CATEGORY_ORDER
+        : [activeCategory];
+
+      const listCard = document.getElementById("listCard");
+      const groupsHtml = visibleCategories.map(cat => {
+        const items = scopedTasks.filter(t => t.category === cat);
+        if (items.length === 0 && activeCategory === "ALL" && activeStage !== "ALL") {
+          return "";
+        }
+        const gDone = items.filter(t => t.done).length;
+        const gPct = items.length ? Math.round((gDone / items.length) * 100) : 0;
+        const icon = TOPIC_META[cat] || "🍽️";
+        return `
+          <div class="group">
+            <div class="group-header">
+              <div class="group-title">${icon} ${escapeHtml(cat)}</div>
+              <div class="group-meta">${gDone}/${items.length} (${gPct}%)</div>
+            </div>
+            <div class="progress-wrap small" style="margin-bottom:10px;"><div class="progress-bar" style="width:${gPct}%"></div></div>
+            ${items.length ? items.map(t => {
+              const st = normalizeStage(t.stage);
+              return `
+                <div class="task-row">
+                  <label class="task ${t.done ? "done" : ""}">
+                    <input type="checkbox" data-id="${escapeHtml(t.id)}" ${t.done ? "checked" : ""} />
+                    <div class="task-body">
+                      <span class="task-text">${escapeHtml(t.text)}</span>
+                      ${st !== "Без этапа" ? `<span class="task-tag">${escapeHtml(st)}</span>` : ""}
+                    </div>
+                  </label>
+                  <div class="task-actions">
+                    <button class="icon-btn edit" type="button" data-edit="${escapeHtml(t.id)}" title="Редактировать">✎</button>
+                    <button class="icon-btn delete" type="button" data-delete="${escapeHtml(t.id)}" title="Удалить">🗑</button>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="group-meta">Пока нет задач</div>`}
+          </div>
+        `;
+      }).filter(Boolean).join("");
+
+      listCard.innerHTML = groupsHtml || `<div class="group-meta" style="text-align:center; padding:12px 0;">По выбранным фильтрам задач пока нет</div>`;
+
+      listCard.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", (e) => {
+          const id = cb.dataset.id;
+          const nextValue = cb.checked;
+          const task = tasks.find(t => t.id === id);
+          e.preventDefault();
+          cb.checked = Boolean(task && task.done);
+          if (task) openToggleModal(task, nextValue);
+        });
+      });
+
+      listCard.querySelectorAll("[data-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const task = tasks.find(t => t.id === btn.dataset.edit);
+          if (task) openEditModal(task);
+        });
+      });
+
+      listCard.querySelectorAll("[data-delete]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const task = tasks.find(t => t.id === btn.dataset.delete);
+          if (task) openDeleteModal(task);
+        });
+      });
+    }
+
+    resetFilterBtn.addEventListener("click", () => {
+      activeStage = "ALL";
+      activeCategory = "ALL";
+      render();
+    });
+
+    document.getElementById("addTaskForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("taskInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const prevTasks = [...tasks];
+      const newTask = {
+        id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        text,
+        category: document.getElementById("categorySelect").value,
+        stage: document.getElementById("stageSelect").value,
+        date: "",
+        done: false
+      };
+
+      tasks.push(newTask);
+      saveLocal();
+      input.value = "";
+      render();
+      try {
+        await upsertTaskDb(newTask);
+        await syncFromDb();
+      } catch {
+        tasks = prevTasks;
+        saveLocal();
+        render();
+      }
+    });
+
+    editTaskForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingTaskId) return;
+      const text = editTextInput.value.trim();
+      if (!text) return;
+
+      const target = tasks.find(t => t.id === editingTaskId);
+      if (!target) return;
+
+      const snapshot = { ...target };
+      target.text = text;
+      target.category = editCategorySelect.value;
+      target.stage = editStageSelect.value;
+
+      closeEditModal();
+      saveLocal();
+      render();
+      try {
+        await upsertTaskDb(target);
+        await syncFromDb();
+      } catch {
+        Object.assign(target, snapshot);
+        saveLocal();
+        render();
+      }
+    });
+
+    cancelEditBtn.addEventListener("click", closeEditModal);
+    editModal.addEventListener("click", (e) => { if (e.target === editModal) closeEditModal(); });
+
+    cancelConfirmBtn.addEventListener("click", closeConfirmModal);
+    acceptConfirmBtn.addEventListener("click", async () => {
+      if (!pendingAction) return;
+      const action = pendingAction;
+      closeConfirmModal();
+
+      if (action.type === "toggle") {
+        const target = tasks.find(t => t.id === action.id);
+        if (!target) return;
+        const prevDone = target.done;
+        target.done = action.nextDoneValue;
+        saveLocal();
+        render();
+        try {
+          await patchTaskDoneDb(target.id, target.done);
+          await syncFromDb();
+        } catch {
+          target.done = prevDone;
+          saveLocal();
+          render();
+        }
+      } else if (action.type === "delete") {
+        const prevTasks = [...tasks];
+        tasks = tasks.filter(t => t.id !== action.id);
+        saveLocal();
+        render();
+        try {
+          await deleteTaskDb(action.id);
+          await syncFromDb();
+        } catch {
+          tasks = prevTasks;
+          saveLocal();
+          render();
+        }
+      }
+    });
+
+    confirmModal.addEventListener("click", (e) => { if (e.target === confirmModal) closeConfirmModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (confirmModal.classList.contains("open")) closeConfirmModal();
+        if (editModal.classList.contains("open")) closeEditModal();
+      }
+    });
+
+    render();
+    syncFromDb();
+    if (hasRemoteDb) setInterval(syncFromDb, 5000);
+  </script>
+</body>
+</html>
