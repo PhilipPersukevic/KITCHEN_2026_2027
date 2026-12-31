@@ -137,7 +137,7 @@
 
     .add-form {
       display: grid;
-      grid-template-columns: 2fr 1.1fr 1.1fr auto;
+      grid-template-columns: 2.2fr 1.2fr auto;
       gap: 10px;
       align-items: center;
     }
@@ -185,36 +185,6 @@
       letter-spacing: 0.08em;
       color: var(--muted);
       margin: 0;
-    }
-
-    .stage-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stage-pill {
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 186, 120, 0.3);
-      background: rgba(18, 14, 12, 0.82);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
-    }
-
-    .stage-pill:hover {
-      transform: translateY(-1px);
-      border-color: rgba(255, 198, 138, 0.65);
-    }
-
-    .stage-pill.active {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #140c06;
-      border-color: transparent;
     }
 
     .reset-btn {
@@ -324,21 +294,8 @@
       flex-shrink: 0;
     }
 
-    .task-body {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-    }
-
     .task-text { word-break: break-word; }
     .task.done .task-text { text-decoration: line-through; color: var(--muted); }
-
-    .task-tag {
-      font-size: 11px;
-      color: var(--muted);
-      opacity: 0.85;
-    }
 
     .task-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
@@ -434,17 +391,10 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 15px;
       line-height: 1.4;
-      margin-bottom: 14px;
-    }
-
-    .modal-meta {
-      font-size: 12px;
-      color: var(--muted);
       margin-bottom: 18px;
     }
 
     .edit-form { display: grid; gap: 10px; margin-bottom: 16px; }
-    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .modal-actions { display: flex; gap: 10px; }
 
     .btn-cancel, .btn-confirm {
@@ -484,10 +434,6 @@
       .btn-add { grid-column: 1 / -1; }
     }
 
-    @media (max-width: 640px) {
-      .edit-grid { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 768px) {
       .hero { background-attachment: scroll; }
       .brand-title { letter-spacing: 0.08em; }
@@ -514,7 +460,6 @@
         <form class="add-form" id="addTaskForm">
           <input type="text" id="taskInput" placeholder="Новое задание..." required />
           <select id="categorySelect" title="Тема / Категория"></select>
-          <select id="stageSelect" title="Этап (необязательно)"></select>
           <button class="btn-add" type="submit">+ Добавить</button>
         </form>
       </section>
@@ -523,8 +468,6 @@
         <h2 class="section-title" id="topicsHeader">По темам</h2>
         <button class="reset-btn" id="resetFilterBtn" type="button" style="display:none;">Показать все</button>
       </div>
-
-      <div class="stage-bar" id="stageBar" aria-label="Фильтр по этапам"></div>
 
       <div class="topic-grid" id="topicGrid"></div>
 
@@ -537,7 +480,6 @@
       <div class="modal-badge" id="modalBadge">✓ Подтверждение</div>
       <h2 class="modal-title" id="modalTitle">Точно отмечаем как готовое?</h2>
       <div class="modal-task" id="modalTask"></div>
-      <div class="modal-meta" id="modalMeta"></div>
       <div class="modal-actions">
         <button class="btn-cancel" id="cancelConfirmBtn" type="button">Нет, случайно</button>
         <button class="btn-confirm" id="acceptConfirmBtn" type="button">Да, готово</button>
@@ -551,10 +493,7 @@
       <h2 class="modal-title" id="editModalTitle">Изменить задание</h2>
       <form class="edit-form" id="editTaskForm">
         <input type="text" id="editTextInput" required />
-        <div class="edit-grid">
-          <select id="editCategorySelect"></select>
-          <select id="editStageSelect"></select>
-        </div>
+        <select id="editCategorySelect"></select>
         <div class="modal-actions">
           <button class="btn-cancel" id="cancelEditBtn" type="button">Отмена</button>
           <button class="btn-confirm" type="submit">Сохранить</button>
@@ -592,21 +531,8 @@
       "Горячие напитки", "Холодные напитки", "Сладкое", "Фрукты", "Бургеры", "Картошка"
     ];
 
-    const STAGE_ORDER = ["Без этапа", "1 этап", "2 этап", "3 этап"];
-
-    function normalizeStage(raw) {
-      if (!raw) return "Без этапа";
-      const s = String(raw).trim().toLowerCase();
-      if (!s || s === "без этапа" || s === "none" || s === "общая") return "Без этапа";
-      if (s.includes("3") || s.includes("подача")) return "3 этап";
-      if (s.includes("2") || s.includes("подготов")) return "2 этап";
-      if (s.includes("1") || s.includes("закуп")) return "1 этап";
-      return "Без этапа";
-    }
-
     const hasRemoteDb = Boolean(SYNC_CONFIG.supabaseUrl && SYNC_CONFIG.supabaseAnonKey);
 
-    let activeStage = "ALL";
     let activeCategory = "ALL";
     let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [];
     let pendingAction = null;
@@ -618,7 +544,6 @@
     const modalBadge = document.getElementById("modalBadge");
     const modalTitle = document.getElementById("modalTitle");
     const modalTask = document.getElementById("modalTask");
-    const modalMeta = document.getElementById("modalMeta");
     const cancelConfirmBtn = document.getElementById("cancelConfirmBtn");
     const acceptConfirmBtn = document.getElementById("acceptConfirmBtn");
 
@@ -626,7 +551,6 @@
     const editTaskForm = document.getElementById("editTaskForm");
     const editTextInput = document.getElementById("editTextInput");
     const editCategorySelect = document.getElementById("editCategorySelect");
-    const editStageSelect = document.getElementById("editStageSelect");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
     const resetFilterBtn = document.getElementById("resetFilterBtn");
 
@@ -634,9 +558,7 @@
       el.innerHTML = list.map(v => `<option value="${v}">${v}</option>`).join("");
     }
     fillSelect(document.getElementById("categorySelect"), CATEGORY_ORDER);
-    fillSelect(document.getElementById("stageSelect"), STAGE_ORDER);
     fillSelect(editCategorySelect, CATEGORY_ORDER);
-    fillSelect(editStageSelect, STAGE_ORDER);
 
     function saveLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -685,7 +607,7 @@
               id: r.id,
               text: r.text,
               category: r.category,
-              stage: r.stage || "Без этапа",
+              stage: r.stage || "",
               date: r.date || "",
               done: Boolean(r.done)
             }));
@@ -710,7 +632,7 @@
             id: task.id,
             text: task.text,
             category: task.category,
-            stage: task.stage || "Без этапа",
+            stage: task.stage || "",
             date: task.date || "",
             done: Boolean(task.done)
           })
@@ -756,9 +678,6 @@
       }
 
       modalTask.textContent = task.text;
-      const st = normalizeStage(task.stage);
-      modalMeta.textContent = st === "Без этапа" ? "" : st;
-      modalMeta.style.display = st === "Без этапа" ? "none" : "block";
       confirmModal.classList.add("open");
     }
 
@@ -769,9 +688,6 @@
       modalBadge.className = "modal-badge danger";
       modalTitle.textContent = "Удалить это задание?";
       modalTask.textContent = task.text;
-      const st = normalizeStage(task.stage);
-      modalMeta.textContent = st === "Без этапа" ? "" : st;
-      modalMeta.style.display = st === "Без этапа" ? "none" : "block";
       acceptConfirmBtn.textContent = "Да, удалить";
       acceptConfirmBtn.className = "btn-confirm danger";
       confirmModal.classList.add("open");
@@ -786,7 +702,6 @@
       editingTaskId = task.id;
       editTextInput.value = task.text;
       editCategorySelect.value = CATEGORY_ORDER.includes(task.category) ? task.category : CATEGORY_ORDER[0];
-      editStageSelect.value = normalizeStage(task.stage);
       editModal.classList.add("open");
       editTextInput.focus();
     }
@@ -811,40 +726,14 @@
       document.getElementById("totalText").textContent = `Выполнено: ${doneCount} из ${tasks.length}`;
       document.getElementById("totalPct").textContent = pct + "%";
 
-      const hasFilter = activeStage !== "ALL" || activeCategory !== "ALL";
-      resetFilterBtn.style.display = hasFilter ? "inline-block" : "none";
-      const headerParts = ["По темам"];
-      if (activeStage !== "ALL") headerParts.push(activeStage);
-      document.getElementById("topicsHeader").textContent = headerParts.join(" · ");
-
-      const stageBar = document.getElementById("stageBar");
-      const stagePills = [
-        { key: "ALL", label: `Все (${tasks.length})` },
-        ...STAGE_ORDER.map(st => {
-          const cnt = tasks.filter(t => normalizeStage(t.stage) === st).length;
-          return { key: st, label: `${st} (${cnt})` };
-        })
-      ];
-      stageBar.innerHTML = stagePills.map(p => `
-        <button class="stage-pill ${activeStage === p.key ? "active" : ""}" data-stage="${escapeHtml(p.key)}" type="button">
-          ${escapeHtml(p.label)}
-        </button>
-      `).join("");
-
-      stageBar.querySelectorAll(".stage-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeStage = btn.dataset.stage;
-          render();
-        });
-      });
-
-      const scopedTasks = activeStage === "ALL"
-        ? tasks
-        : tasks.filter(t => normalizeStage(t.stage) === activeStage);
+      resetFilterBtn.style.display = activeCategory !== "ALL" ? "inline-block" : "none";
+      document.getElementById("topicsHeader").textContent = activeCategory === "ALL"
+        ? "По темам"
+        : `По темам · ${activeCategory}`;
 
       const topicGrid = document.getElementById("topicGrid");
       topicGrid.innerHTML = CATEGORY_ORDER.map(cat => {
-        const items = scopedTasks.filter(t => t.category === cat);
+        const items = tasks.filter(t => t.category === cat);
         const cDone = items.filter(t => t.done).length;
         const cPct = items.length ? Math.round((cDone / items.length) * 100) : 0;
         const icon = TOPIC_META[cat] || "🍽️";
@@ -872,10 +761,7 @@
 
       const listCard = document.getElementById("listCard");
       const groupsHtml = visibleCategories.map(cat => {
-        const items = scopedTasks.filter(t => t.category === cat);
-        if (items.length === 0 && activeCategory === "ALL" && activeStage !== "ALL") {
-          return "";
-        }
+        const items = tasks.filter(t => t.category === cat);
         const gDone = items.filter(t => t.done).length;
         const gPct = items.length ? Math.round((gDone / items.length) * 100) : 0;
         const icon = TOPIC_META[cat] || "🍽️";
@@ -886,29 +772,23 @@
               <div class="group-meta">${gDone}/${items.length} (${gPct}%)</div>
             </div>
             <div class="progress-wrap small" style="margin-bottom:10px;"><div class="progress-bar" style="width:${gPct}%"></div></div>
-            ${items.length ? items.map(t => {
-              const st = normalizeStage(t.stage);
-              return `
-                <div class="task-row">
-                  <label class="task ${t.done ? "done" : ""}">
-                    <input type="checkbox" data-id="${escapeHtml(t.id)}" ${t.done ? "checked" : ""} />
-                    <div class="task-body">
-                      <span class="task-text">${escapeHtml(t.text)}</span>
-                      ${st !== "Без этапа" ? `<span class="task-tag">${escapeHtml(st)}</span>` : ""}
-                    </div>
-                  </label>
-                  <div class="task-actions">
-                    <button class="icon-btn edit" type="button" data-edit="${escapeHtml(t.id)}" title="Редактировать">✎</button>
-                    <button class="icon-btn delete" type="button" data-delete="${escapeHtml(t.id)}" title="Удалить">🗑</button>
-                  </div>
+            ${items.length ? items.map(t => `
+              <div class="task-row">
+                <label class="task ${t.done ? "done" : ""}">
+                  <input type="checkbox" data-id="${escapeHtml(t.id)}" ${t.done ? "checked" : ""} />
+                  <span class="task-text">${escapeHtml(t.text)}</span>
+                </label>
+                <div class="task-actions">
+                  <button class="icon-btn edit" type="button" data-edit="${escapeHtml(t.id)}" title="Редактировать">✎</button>
+                  <button class="icon-btn delete" type="button" data-delete="${escapeHtml(t.id)}" title="Удалить">🗑</button>
                 </div>
-              `;
-            }).join("") : `<div class="group-meta">Пока нет задач</div>`}
+              </div>
+            `).join("") : `<div class="group-meta">Пока нет задач</div>`}
           </div>
         `;
-      }).filter(Boolean).join("");
+      }).join("");
 
-      listCard.innerHTML = groupsHtml || `<div class="group-meta" style="text-align:center; padding:12px 0;">По выбранным фильтрам задач пока нет</div>`;
+      listCard.innerHTML = groupsHtml || `<div class="group-meta" style="text-align:center; padding:12px 0;">Задач пока нет</div>`;
 
       listCard.querySelectorAll("input[type=checkbox]").forEach(cb => {
         cb.addEventListener("change", (e) => {
@@ -937,7 +817,6 @@
     }
 
     resetFilterBtn.addEventListener("click", () => {
-      activeStage = "ALL";
       activeCategory = "ALL";
       render();
     });
@@ -953,7 +832,7 @@
         id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         text,
         category: document.getElementById("categorySelect").value,
-        stage: document.getElementById("stageSelect").value,
+        stage: "",
         date: "",
         done: false
       };
@@ -984,7 +863,6 @@
       const snapshot = { ...target };
       target.text = text;
       target.category = editCategorySelect.value;
-      target.stage = editStageSelect.value;
 
       closeEditModal();
       saveLocal();
